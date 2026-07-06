@@ -6,7 +6,9 @@
 //
 
 import Foundation
+#if canImport(os)
 import os.log
+#endif
 import ACPModel
 
 /// Transport for agents running as subprocesses.

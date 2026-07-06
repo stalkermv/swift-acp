@@ -5,7 +5,7 @@
 //  Default terminal delegate implementation
 //
 
-#if os(macOS)
+#if os(macOS) || os(Linux)
 import Foundation
 import ACPModel
 

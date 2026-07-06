@@ -5,9 +5,11 @@
 //  Shell environment loading utility
 //
 
-#if os(macOS)
+#if os(macOS) || os(Linux)
 import Foundation
+#if canImport(os)
 import os.log
+#endif
 
 public enum ShellEnvironment: Sendable {
     private static let cacheLock = NSLock()

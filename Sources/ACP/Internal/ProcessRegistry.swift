@@ -5,10 +5,16 @@
 //  Tracks ACP agent processes across launches for crash recovery cleanup.
 //
 
-#if os(macOS)
+#if os(macOS) || os(Linux)
 import Foundation
+#if canImport(Darwin)
 import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+#if canImport(os)
 import os.log
+#endif
 
 public actor ProcessRegistry {
     public static let shared = ProcessRegistry()

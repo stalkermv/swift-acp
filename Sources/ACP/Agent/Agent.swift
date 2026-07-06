@@ -6,7 +6,9 @@
 //
 
 import Foundation
+#if canImport(os)
 import os.log
+#endif
 import ACPModel
 
 /// Protocol for handling agent operations

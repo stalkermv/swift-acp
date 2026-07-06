@@ -5,10 +5,16 @@
 //  Manages subprocess lifecycle, I/O pipes, and message serialization
 //
 
-#if os(macOS)
+#if os(macOS) || os(Linux)
 import Foundation
+#if canImport(Darwin)
 import Darwin
+#elseif canImport(Glibc)
+import Glibc
+#endif
+#if canImport(os)
 import os.log
+#endif
 import ACPModel
 
 actor ACPProcessManager {

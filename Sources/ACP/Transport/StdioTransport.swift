@@ -5,9 +5,11 @@
 //  STDIO-based transport for subprocess communication (macOS only)
 //
 
-#if os(macOS)
+#if os(macOS) || os(Linux)
 import Foundation
+#if canImport(os)
 import os.log
+#endif
 import ACPModel
 
 /// Transport implementation using STDIO pipes for subprocess communication.

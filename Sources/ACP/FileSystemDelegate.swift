@@ -6,7 +6,9 @@
 //
 
 import Foundation
+#if canImport(os)
 import os.log
+#endif
 import ACPModel
 
 /// Actor responsible for handling file system operations for agent sessions
