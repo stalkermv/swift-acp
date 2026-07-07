@@ -147,6 +147,13 @@ public enum ShellEnvironment: Sendable {
         let errorPipe = Pipe()
         process.standardOutput = pipe
         process.standardError = errorPipe
+        // Detach the interactive (`-i`) login shell from any controlling
+        // terminal it inherits. When the host runs without a foreground TTY
+        // (backgrounded, detached, or launchd-managed), an interactive shell
+        // reading the inherited TTY takes SIGTTIN and stops (T state), which
+        // hangs environment discovery. A null stdin (with piped stdout/stderr)
+        // gives it no terminal to touch, so it runs to completion.
+        process.standardInput = FileHandle.nullDevice
 
         var shellEnv: [String: String] = [:]
 
